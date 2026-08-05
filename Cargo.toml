@@ -1,0 +1,30 @@
+[package]
+name = "netcli"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# CLI argument parsing (derive macros make this very ergonomic)
+clap = { version = "4", features = ["derive"] }
+
+# Async runtime — lets us ping/scan many hosts concurrently instead of
+# one at a time, which is the whole point of doing this in Rust.
+tokio = { version = "1", features = ["full"] }
+
+# HTTP client, used for the speedtest download.
+reqwest = { version = "0.12", features = ["stream"] }
+
+# Lets us pull bytes out of a streaming HTTP response.
+futures-util = "0.3"
+
+# Local network interface + subnet info (cross platform).
+if-addrs = "0.13"
+
+# Pretty terminal tables for scan results.
+comfy-table = "7"
+
+# Progress bar for the speedtest.
+indicatif = "0.17"
+
+# Simple, ergonomic error handling.
+anyhow = "1"
